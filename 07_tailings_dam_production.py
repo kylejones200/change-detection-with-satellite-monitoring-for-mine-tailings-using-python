@@ -2,6 +2,12 @@
 """
 Tailings Dam Change Detection - Production Implementation
 
+import logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
 Clean, executable implementation of tailings dam monitoring using
 Sentinel-2 optical data and change detection analysis.
 """
@@ -69,12 +75,7 @@ def detect_water_changes(imagery, baseline_start, baseline_end, analysis_start, 
     else:
         ndwi_trend_per_month = 0
     
-    if water_extent_change_pct > 20 or ndwi_trend_per_month > 0.05:
-        risk_level = 'HIGH'
-    elif water_extent_change_pct > 10 or ndwi_trend_per_month > 0.02:
-        risk_level = 'MEDIUM'
-    else:
-        risk_level = 'LOW'
+    risk_level = np.select([water_extent_change_pct > 20 or ndwi_trend_per_month > 0.05, water_extent_change_pct > 10 or ndwi_trend_per_month > 0.02], ['HIGH', 'MEDIUM'], default='LOW')
     
     return {
         'baseline_water_freq': baseline_water_freq,
@@ -107,12 +108,7 @@ def analyze_vegetation_changes(imagery, dam_ndvi_modifier=-0.05):
     ndvi_decline = historical_dam_ndvi - recent_dam_ndvi
     ndvi_decline_pct = (ndvi_decline / historical_dam_ndvi) * 100
     
-    if ndvi_decline_pct > 25 or current_stress > 0.20:
-        veg_risk = 'HIGH'
-    elif ndvi_decline_pct > 15 or current_stress > 0.10:
-        veg_risk = 'MEDIUM'
-    else:
-        veg_risk = 'LOW'
+    veg_risk = np.select([ndvi_decline_pct > 25 or current_stress > 0.2, ndvi_decline_pct > 15 or current_stress > 0.1], ['HIGH', 'MEDIUM'], default='LOW')
     
     return {
         'current_dam_ndvi': recent_dam_ndvi,
@@ -247,63 +243,63 @@ def export_to_csv(data, filename):
 
 def main():
     """Execute tailings dam monitoring analysis."""
-    print("=" * 70)
-    print("TAILINGS DAM CHANGE DETECTION - PRODUCTION RUN")
-    print("=" * 70)
+    logger.info("=" * 70)
+    logger.info("TAILINGS DAM CHANGE DETECTION - PRODUCTION RUN")
+    logger.info("=" * 70)
     
     start_time = time.time()
     
-    print("\n1. Fetching Sentinel-2 Data...")
+    logger.info("\n1. Fetching Sentinel-2 Data...")
     facility_lat, facility_lon = -25.5, -50.3
     imagery = fetch_sentinel2_data(facility_lat, facility_lon, '2022-01-01', '2024-01-01')
-    print(f"   Collected {len(imagery)} cloud-free observations")
-    print(f"   NDVI range: {imagery['ndvi'].min():.3f} to {imagery['ndvi'].max():.3f}")
+    logger.info(f"   Collected {len(imagery)} cloud-free observations")
+    logger.info(f"   NDVI range: {imagery['ndvi'].min():.3f} to {imagery['ndvi'].max():.3f}")
     
-    print("\n2. Detecting Water Changes...")
+    logger.info("\n2. Detecting Water Changes...")
     water_analysis = detect_water_changes(
         imagery, '2022-01-01', '2022-12-31', '2023-10-01', '2024-01-01'
     )
-    print(f"   Water Extent Change: {water_analysis['water_extent_change_pct']:+.1f}%")
-    print(f"   NDWI Trend: {water_analysis['ndwi_trend_per_month']:+.4f} per month")
-    print(f"   Risk Level: {water_analysis['risk_level']}")
+    logger.info(f"   Water Extent Change: {water_analysis['water_extent_change_pct']:+.1f}%")
+    logger.info(f"   NDWI Trend: {water_analysis['ndwi_trend_per_month']:+.4f} per month")
+    logger.info(f"   Risk Level: {water_analysis['risk_level']}")
     
-    print("\n3. Analyzing Vegetation...")
+    logger.info("\n3. Analyzing Vegetation...")
     veg_analysis = analyze_vegetation_changes(imagery)
-    print(f"   NDVI Decline: {veg_analysis['ndvi_decline_pct']:.1f}%")
-    print(f"   Relative Stress: {veg_analysis['current_relative_stress']:.1%}")
-    print(f"   Vegetation Risk: {veg_analysis['vegetation_risk']}")
+    logger.info(f"   NDVI Decline: {veg_analysis['ndvi_decline_pct']:.1f}%")
+    logger.info(f"   Relative Stress: {veg_analysis['current_relative_stress']:.1%}")
+    logger.info(f"   Vegetation Risk: {veg_analysis['vegetation_risk']}")
     
-    print("\n4. Analyzing Deformation...")
+    logger.info("\n4. Analyzing Deformation...")
     displacement = simulate_insar_displacement(num_dates=60, deformation_rate_mm_year=15)
     deformation = analyze_deformation_trends(displacement)
-    print(f"   Total Displacement: {deformation['total_displacement_mm']:.1f} mm")
-    print(f"   Overall Rate: {deformation['overall_rate_mm_year']:.1f} mm/year")
-    print(f"   Recent Rate: {deformation['recent_rate_mm_year']:.1f} mm/year")
-    print(f"   Status: {deformation['deformation_status']}")
+    logger.info(f"   Total Displacement: {deformation['total_displacement_mm']:.1f} mm")
+    logger.info(f"   Overall Rate: {deformation['overall_rate_mm_year']:.1f} mm/year")
+    logger.info(f"   Recent Rate: {deformation['recent_rate_mm_year']:.1f} mm/year")
+    logger.info(f"   Status: {deformation['deformation_status']}")
     
-    print("\n5. Integrated Assessment...")
+    logger.info("\n5. Integrated Assessment...")
     assessment = integrated_dam_assessment(water_analysis, veg_analysis, deformation)
-    print(f"   Overall Risk Score: {assessment['overall_risk_score']:.1f}/100")
-    print(f"   Risk Level: {assessment['overall_risk_level']}")
-    print(f"   Primary Concern: {assessment['primary_concern'].upper()}")
-    print(f"   Inspection Priority: P{assessment['inspection_priority']}")
+    logger.info(f"   Overall Risk Score: {assessment['overall_risk_score']:.1f}/100")
+    logger.info(f"   Risk Level: {assessment['overall_risk_level']}")
+    logger.info(f"   Primary Concern: {assessment['primary_concern'].upper()}")
+    logger.info(f"   Inspection Priority: P{assessment['inspection_priority']}")
     
-    print("\n6. Exporting Results...")
+    logger.info("\n6. Exporting Results...")
     export_to_csv(imagery, 'sentinel2_observations.csv')
     export_to_csv(displacement, 'insar_displacement.csv')
-    print("   Exported: sentinel2_observations.csv")
-    print("   Exported: insar_displacement.csv")
+    logger.info("   Exported: sentinel2_observations.csv")
+    logger.info("   Exported: insar_displacement.csv")
     
     execution_time = time.time() - start_time
     
-    print("\n" + "=" * 70)
-    print("PERFORMANCE METRICS")
-    print("=" * 70)
-    print(f"Total Execution Time: {execution_time:.3f} seconds")
-    print(f"Observations Processed: {len(imagery)}")
-    print(f"Overall Risk Level: {assessment['overall_risk_level']}")
-    print(f"Recommended Action: {assessment['recommended_action']}")
-    print("=" * 70)
+    logger.info("\n" + "=" * 70)
+    logger.info("PERFORMANCE METRICS")
+    logger.info("=" * 70)
+    logger.info(f"Total Execution Time: {execution_time:.3f} seconds")
+    logger.info(f"Observations Processed: {len(imagery)}")
+    logger.info(f"Overall Risk Level: {assessment['overall_risk_level']}")
+    logger.info(f"Recommended Action: {assessment['recommended_action']}")
+    logger.info("=" * 70)
 
 if __name__ == "__main__":
     main()

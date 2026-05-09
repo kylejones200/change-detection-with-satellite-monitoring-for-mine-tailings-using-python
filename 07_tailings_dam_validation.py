@@ -8,6 +8,12 @@ import numpy as np
 import pandas as pd
 from datetime import datetime, timedelta
 
+import logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
 # Import Tufte plotting utilities
 import sys
 from pathlib import Path
@@ -307,50 +313,50 @@ def integrated_dam_assessment(water_analysis, veg_analysis, deformation, imagery
 
 def main():
     """Run validation tests."""
-    print("=" * 70)
-    print("TAILINGS DAM MONITORING - CODE VALIDATION")
-    print("=" * 70)
+    logger.info("=" * 70)
+    logger.info("TAILINGS DAM MONITORING - CODE VALIDATION")
+    logger.info("=" * 70)
     
     # Set seed for reproducibility
     np.random.seed(42)
     
-    print("\n1. Testing Sentinel-2 data fetch...")
+    logger.info("\n1. Testing Sentinel-2 data fetch...")
     facility_lat, facility_lon = -25.5, -50.3
     imagery = fetch_sentinel2_data(facility_lat, facility_lon, '2022-01-01', '2024-01-01')
-    print(f"   ✓ Collected {len(imagery)} cloud-free observations")
-    print(f"   ✓ NDVI range: {imagery['ndvi'].min():.3f} to {imagery['ndvi'].max():.3f}")
+    logger.info(f"   ✓ Collected {len(imagery)} cloud-free observations")
+    logger.info(f"   ✓ NDVI range: {imagery['ndvi'].min():.3f} to {imagery['ndvi'].max():.3f}")
     
-    print("\n2. Testing water change detection...")
+    logger.info("\n2. Testing water change detection...")
     water_analysis = detect_water_changes(
         imagery,
         '2022-01-01', '2022-12-31',
         '2023-10-01', '2024-01-01'
     )
-    print(f"   ✓ Risk Level: {water_analysis['risk_level']}")
-    print(f"   ✓ Water Extent Change: {water_analysis['water_extent_change_pct']:+.1f}%")
+    logger.info(f"   ✓ Risk Level: {water_analysis['risk_level']}")
+    logger.info(f"   ✓ Water Extent Change: {water_analysis['water_extent_change_pct']:+.1f}%")
     
-    print("\n3. Testing vegetation analysis...")
+    logger.info("\n3. Testing vegetation analysis...")
     veg_analysis = analyze_vegetation_changes(imagery)
-    print(f"   ✓ Vegetation Risk: {veg_analysis['vegetation_risk']}")
-    print(f"   ✓ NDVI Decline: {veg_analysis['ndvi_decline_pct']:.1f}%")
+    logger.info(f"   ✓ Vegetation Risk: {veg_analysis['vegetation_risk']}")
+    logger.info(f"   ✓ NDVI Decline: {veg_analysis['ndvi_decline_pct']:.1f}%")
     
-    print("\n4. Testing deformation analysis...")
+    logger.info("\n4. Testing deformation analysis...")
     displacement = simulate_insar_displacement(num_dates=60, deformation_rate_mm_year=15)
     deformation = analyze_deformation_trends(displacement)
-    print(f"   ✓ Deformation Status: {deformation['deformation_status']}")
-    print(f"   ✓ Urgency: {deformation['urgency']}")
-    print(f"   ✓ Confidence: {deformation['confidence']}")
+    logger.info(f"   ✓ Deformation Status: {deformation['deformation_status']}")
+    logger.info(f"   ✓ Urgency: {deformation['urgency']}")
+    logger.info(f"   ✓ Confidence: {deformation['confidence']}")
     
-    print("\n5. Testing integrated assessment...")
+    logger.info("\n5. Testing integrated assessment...")
     assessment = integrated_dam_assessment(water_analysis, veg_analysis, deformation, imagery)
-    print(f"   ✓ Overall Risk Level: {assessment['overall_risk_level']}")
-    print(f"   ✓ Overall Risk Score: {assessment['overall_risk_score']:.1f}")
-    print(f"   ✓ Primary Concern: {assessment['primary_concern']}")
-    print(f"   ✓ Inspection Priority: {assessment['inspection_priority']}")
+    logger.info(f"   ✓ Overall Risk Level: {assessment['overall_risk_level']}")
+    logger.info(f"   ✓ Overall Risk Score: {assessment['overall_risk_score']:.1f}")
+    logger.info(f"   ✓ Primary Concern: {assessment['primary_concern']}")
+    logger.info(f"   ✓ Inspection Priority: {assessment['inspection_priority']}")
     
-    print("\n" + "=" * 70)
-    print("ALL TESTS PASSED! ✓")
-    print("=" * 70)
+    logger.info("\n" + "=" * 70)
+    logger.info("ALL TESTS PASSED! ✓")
+    logger.info("=" * 70)
 
 if __name__ == "__main__":
     main()
