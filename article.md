@@ -1,43 +1,28 @@
+---
+author: "Kyle Jones"
+date_published: "October 7, 2025"
+date_exported_from_medium: "November 10, 2025"
+canonical_link: "https://medium.com/@kyle-t-jones/change-detection-with-satellite-monitorin-for-mine-tailings-using-python-fe9415b09bd8"
+---
+
 # Change Detection with Satellite Monitoring for Mine Tailings using Python On January 25, 2019, the Brumadinho dam in Brazil failed and released 12
 million cubic meters of tailings. The catastrophy killed 270...
 
 ### Change Detection with Satellite Monitoring for Mine Tailings using Python
-On January 25, 2019, the Brumadinho dam in Brazil failed and released 12
-million cubic meters of tailings. The catastrophy killed 270 people and
-wiped out entire communities. Post-incident analysis revealed that
-deformation had been visible in satellite imagery for months before the
-collapse. The mining companies that implement systematic satellite
-monitoring gain early warning capabilities that prevent disasters,
-protect lives, and avoid billion-dollar liabilities.
+On January 25, 2019, the Brumadinho dam in Brazil failed and released 12 million cubic meters of tailings. The catastrophy killed 270 people and wiped out entire communities. Post-incident analysis revealed that deformation had been visible in satellite imagery for months before the collapse. The mining companies that implement systematic satellite monitoring gain early warning capabilities that prevent disasters, protect lives, and avoid billion-dollar liabilities.
 
-Tailings dam monitoring helps detect the subtle surface changes that
-precede failure. Wall deformation, embankment settlement, water level
-rises, and vegetation changes all leave signatures in satellite data
-that, when properly analyzed, provide weeks to months of warning before
-critical failures occur.
+Tailings dam monitoring helps detect the subtle surface changes that precede failure. Wall deformation, embankment settlement, water level rises, and vegetation changes all leave signatures in satellite data that, when properly analyzed, provide weeks to months of warning before critical failures occur.
 
 
 ### Why Change Detection Determines Safety
-Tailings storage facilities represent one of mining's highest-risk
-assets. Unlike static structures, tailings dams continuously evolve as
-material is deposited, water accumulates, and embankments are raised.
-This dynamic nature means traditional inspection methods --- quarterly
-site visits and annual surveys --- provide only snapshots that can miss
-critical developments between inspections.
+Tailings storage facilities represent one of mining's highest-risk assets. Unlike static structures, tailings dams continuously evolve as material is deposited, water accumulates, and embankments are raised. This dynamic nature means traditional inspection methods --- quarterly site visits and annual surveys --- provide only snapshots that can miss critical developments between inspections.
 
-Mining operations use satellite change detection to identify embankment
-deformation and slope instability before visible cracking appears and
-monitor water level changes that could indicate seepage or drainage
-problems
+Mining operations use satellite change detection to identify embankment deformation and slope instability before visible cracking appears and monitor water level changes that could indicate seepage or drainage problems
 
-This approach can also be used to track vegetation stress patterns
-signaling contamination or moisture changes, verify construction
-activities match engineering plans during raises, and detect
-unauthorized access or activities near critical infrastructure.
+This approach can also be used to track vegetation stress patterns signaling contamination or moisture changes, verify construction activities match engineering plans during raises, and detect unauthorized access or activities near critical infrastructure.
 
 ### Understanding Sentinel-2 for Change Detection
-Let's examine how Sentinel-2 provides the foundation for automated
-tailings monitoring:
+Let's examine how Sentinel-2 provides the foundation for automated tailings monitoring:
 
 ```python
 import numpy as np
@@ -117,15 +102,10 @@ print(f"NDWI range: {imagery['ndwi'].min():.3f} to {imagery['ndwi'].max():.3f}")
 print(f"Mean cloud cover: {imagery['cloud_cover'].mean():.1f}%")
 ```
 
-This code establishes access to Sentinel-2's 10-meter resolution
-multispectral imagery. The 5-day revisit frequency (combining
-Sentinel-2A and 2B satellites) provides dense time series that capture
-gradual changes. Cloud filtering ensures analysis uses only clear
-observations.
+This code establishes access to Sentinel-2's 10-meter resolution multispectral imagery. The 5-day revisit frequency (combining Sentinel-2A and 2B satellites) provides dense time series that capture gradual changes. Cloud filtering ensures analysis uses only clear observations.
 
 ### Detecting Surface Water Changes
-Water level variations in tailings ponds often precede stability
-problems:
+Water level variations in tailings ponds often precede stability problems:
 
 ```python
 def detect_water_changes(imagery, baseline_start, baseline_end, analysis_start, analysis_end):
@@ -222,14 +202,10 @@ print(f"Turbidity Change: {water_analysis['turbidity_change']:+.3f}")
 print(f"Risk Level: {water_analysis['risk_level']}")
 ```
 
-Water extent increases exceeding 20% signal potential
-problems --- insufficient drainage, structural seepage, or inadequate
-decant capacity. Combined with rising turbidity, this pattern strongly
-indicates internal erosion.
+Water extent increases exceeding 20% signal potential problems --- insufficient drainage, structural seepage, or inadequate decant capacity. Combined with rising turbidity, this pattern strongly indicates internal erosion.
 
 ### Vegetation Health Monitoring
-Vegetation stress patterns reveal contamination, seepage, and moisture
-problems:
+Vegetation stress patterns reveal contamination, seepage, and moisture problems:
 
 ```python
 def analyze_vegetation_changes(imagery, dam_area_pixels, buffer_area_pixels):
@@ -311,14 +287,10 @@ print(f"Stress Trend: {veg_analysis['stress_trend']:+.4f} per quarter")
 print(f"Vegetation Risk: {veg_analysis['vegetation_risk']}")
 ```
 
-Vegetation decline exceeding 25% on dam slopes indicates moisture
-problems or contamination. When dam vegetation shows significantly more
-stress than surrounding areas, it signals facility-specific issues
-rather than regional drought.
+Vegetation decline exceeding 25% on dam slopes indicates moisture problems or contamination. When dam vegetation shows significantly more stress than surrounding areas, it signals facility-specific issues rather than regional drought.
 
 ### Surface Deformation Detection Using Interferometry
-Advanced analysis combines optical and radar data for deformation
-detection:
+Advanced analysis combines optical and radar data for deformation detection:
 
 ```python
 def simulate_insar_displacement(num_dates=50, deformation_rate_mm_year=15):
@@ -449,15 +421,10 @@ print(f"Urgency: {deformation['urgency']}")
 print(f"Measurement Confidence: {deformation['confidence']}")
 ```
 
-Deformation rates exceeding 20 mm/year typically warrant investigation.
-More critically, acceleration --- increasing deformation
-velocity --- indicates active processes that could lead to failure. A
-dam moving at 10 mm/year that accelerates to 30 mm/year demands
-immediate intervention.
+Deformation rates exceeding 20 mm/year typically warrant investigation. More critically, acceleration --- increasing deformation velocity --- indicates active processes that could lead to failure. A dam moving at 10 mm/year that accelerates to 30 mm/year demands immediate intervention.
 
 ### Integrated Multi-Parameter Monitoring
-Professional monitoring combines multiple indicators for comprehensive
-assessment:
+Professional monitoring combines multiple indicators for comprehensive assessment:
 
 ```python
 def integrated_dam_assessment(water_analysis, veg_analysis, deformation, imagery_data):
@@ -578,15 +545,10 @@ print(f"  {assessment['recommended_action']}")
 print(f"\nData Quality: {assessment['data_quality']}")
 ```
 
-This integrated approach provides defensible risk assessments that
-prioritize inspection resources. When multiple parameters show elevated
-risk, confidence in the assessment increases. When deformation
-accelerates while water extent increases and vegetation declines, the
-facility demands immediate attention.
+This integrated approach provides defensible risk assessments that prioritize inspection resources. When multiple parameters show elevated risk, confidence in the assessment increases. When deformation accelerates while water extent increases and vegetation declines, the facility demands immediate attention.
 
 ### Automated Reporting and Alert Systems
-Professional operations automate analysis and integrate with management
-systems:
+Professional operations automate analysis and integrate with management systems:
 
 ```python
 def generate_monitoring_report(facility_name, assessment, water_analysis, veg_analysis, deformation):
@@ -654,48 +616,19 @@ print(f"  Relative Stress: {report['vegetation_summary']['relative_stress']}")
 print(f"\nNext Assessment: {report['next_assessment']}")
 ```
 
-Automated reporting ensures consistent analysis, maintains historical
-records, and delivers actionable information to decision-makers.
-Integration with enterprise risk management systems enables
-portfolio-level visibility across multiple facilities.
+Automated reporting ensures consistent analysis, maintains historical records, and delivers actionable information to decision-makers. Integration with enterprise risk management systems enables portfolio-level visibility across multiple facilities.
 
 ### Key Takeaways for Mining Operations
-Satellite-based change detection provides continuous, objective
-monitoring that complements ground-based instrumentation. The analysis
-presented here demonstrates several critical principles:
+Satellite-based change detection provides continuous, objective monitoring that complements ground-based instrumentation. The analysis presented here demonstrates several critical principles:
 
-1\. Multi-Parameter Monitoring Strengthens Confidence: No single
-indicator provides definitive warning. Combining water extent,
-vegetation health, and deformation measurements delivers robust risk
-assessment.
+1\. Multi-Parameter Monitoring Strengthens Confidence: No single indicator provides definitive warning. Combining water extent, vegetation health, and deformation measurements delivers robust risk assessment.
 
-2\. Temporal Analysis Reveals Trends: Single observations can
-mislead --- trends matter more than snapshots. Accelerating deformation
-or steadily increasing water extent signals active processes requiring
-intervention.
+2\. Temporal Analysis Reveals Trends: Single observations can mislead --- trends matter more than snapshots. Accelerating deformation or steadily increasing water extent signals active processes requiring intervention.
 
-3\. Baseline Establishment Enables Detection: Understanding normal
-seasonal variation allows accurate identification of abnormal changes.
-Multi-year baselines filter weather effects from structural problems.
+3\. Baseline Establishment Enables Detection: Understanding normal seasonal variation allows accurate identification of abnormal changes. Multi-year baselines filter weather effects from structural problems.
 
-4\. Automated Systems Enable Scale: Manual analysis of dozens of
-facilities is impractical. Automated processing with exception reporting
-focuses expert attention on high-risk situations.
+4\. Automated Systems Enable Scale: Manual analysis of dozens of facilities is impractical. Automated processing with exception reporting focuses expert attention on high-risk situations.
 
-5\. Early Detection Enables Intervention: Satellite monitoring provides
-weeks to months of warning --- sufficient time for controlled drawdowns,
-reinforcement, or evacuation planning.
+5\. Early Detection Enables Intervention: Satellite monitoring provides weeks to months of warning --- sufficient time for controlled drawdowns, reinforcement, or evacuation planning.
 
-The code uses freely available Sentinel-2 and Sentinel-1 data through
-ESA's Copernicus program. I recommend that you start with optical change
-detection, add InSAR deformation monitoring, implement integrated risk
-scoring, and connect to existing management systems.
-
-
-::::::::By [Kyle Jones](https://medium.com/@kyle-t-jones) on
-[October 7, 2025](https://medium.com/p/fe9415b09bd8).
-
-[Canonical
-link](https://medium.com/@kyle-t-jones/change-detection-with-satellite-monitorin-for-mine-tailings-using-python-fe9415b09bd8)
-
-Exported from [Medium](https://medium.com) on November 10, 2025.
+The code uses freely available Sentinel-2 and Sentinel-1 data through ESA's Copernicus program. I recommend that you start with optical change detection, add InSAR deformation monitoring, implement integrated risk scoring, and connect to existing management systems.
