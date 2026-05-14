@@ -243,9 +243,7 @@ def export_to_csv(data, filename):
 
 def main():
     """Execute tailings dam monitoring analysis."""
-    logger.info("=" * 70)
     logger.info("TAILINGS DAM CHANGE DETECTION - PRODUCTION RUN")
-    logger.info("=" * 70)
     
     start_time = time.time()
     
@@ -292,14 +290,11 @@ def main():
     
     execution_time = time.time() - start_time
     
-    logger.info("\n" + "=" * 70)
-    logger.info("PERFORMANCE METRICS")
-    logger.info("=" * 70)
+    logger.info("=== PERFORMANCE METRICS ===")
     logger.info(f"Total Execution Time: {execution_time:.3f} seconds")
     logger.info(f"Observations Processed: {len(imagery)}")
     logger.info(f"Overall Risk Level: {assessment['overall_risk_level']}")
     logger.info(f"Recommended Action: {assessment['recommended_action']}")
-    logger.info("=" * 70)
 
 if __name__ == "__main__":
     main()

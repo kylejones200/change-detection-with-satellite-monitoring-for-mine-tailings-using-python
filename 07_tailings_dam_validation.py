@@ -313,9 +313,7 @@ def integrated_dam_assessment(water_analysis, veg_analysis, deformation, imagery
 
 def main():
     """Run validation tests."""
-    logger.info("=" * 70)
     logger.info("TAILINGS DAM MONITORING - CODE VALIDATION")
-    logger.info("=" * 70)
     
     # Set seed for reproducibility
     np.random.seed(42)
@@ -354,9 +352,7 @@ def main():
     logger.info(f"   ✓ Primary Concern: {assessment['primary_concern']}")
     logger.info(f"   ✓ Inspection Priority: {assessment['inspection_priority']}")
     
-    logger.info("\n" + "=" * 70)
-    logger.info("ALL TESTS PASSED! ✓")
-    logger.info("=" * 70)
+    logger.info("=== ALL TESTS PASSED! ✓ ===")
 
 if __name__ == "__main__":
     main()
