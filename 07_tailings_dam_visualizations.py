@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 import signalplot
-import sys
-import os
 
 import logging
 logging.basicConfig(
@@ -17,12 +15,10 @@ Uses minimalist styling with serif fonts, clean axes, and high-quality output.
 
 import numpy as np
 import pandas as pd
-from datetime import datetime, timedelta
 import matplotlib.pyplot as plt
 
 
 
-from pathlib import Path
 def fetch_sentinel2_data(latitude, longitude, start_date, end_date, cloud_threshold=20):
     """Fetch Sentinel-2 imagery for tailings dam monitoring."""
     dates = pd.date_range(start=start_date, end=end_date, freq='5D')
@@ -30,7 +26,7 @@ def fetch_sentinel2_data(latitude, longitude, start_date, end_date, cloud_thresh
     observations = []
     for date in dates:
         if np.random.random() > (cloud_threshold / 100):
-            blue = 0.08 + np.random.normal(0, 0.01)
+            0.08 + np.random.normal(0, 0.01)
             green = 0.12 + np.random.normal(0, 0.01)
             red = 0.15 + np.random.normal(0, 0.01)
             nir = 0.35 + np.random.normal(0, 0.02)

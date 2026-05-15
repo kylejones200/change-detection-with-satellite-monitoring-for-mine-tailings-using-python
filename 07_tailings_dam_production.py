@@ -14,12 +14,9 @@ Sentinel-2 optical data and change detection analysis.
 
 import numpy as np
 import pandas as pd
-from datetime import datetime, timedelta
+from datetime import timedelta
 import time
-import csv
 
-import sys
-from pathlib import Path
 def fetch_sentinel2_data(latitude, longitude, start_date, end_date, cloud_threshold=20):
     """Generate realistic Sentinel-2 data."""
     dates = pd.date_range(start=start_date, end=end_date, freq='5D')
