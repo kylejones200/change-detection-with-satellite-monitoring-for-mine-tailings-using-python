@@ -11,14 +11,7 @@ Tailings dam monitoring helps detect the subtle surface changes that precede fai
 
 Tailings storage facilities represent one of mining's highest-risk assets. Unlike static structures, tailings dams continuously evolve as material is deposited, water accumulates, and embankments are raised. This dynamic nature means traditional inspection methods --- quarterly site visits and annual surveys --- provide only snapshots that can miss critical developments between inspections.
 
-## About
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
-
-## Files
-
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
 
 ## Disclaimer
 
