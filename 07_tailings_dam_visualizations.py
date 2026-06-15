@@ -331,12 +331,12 @@ def main():
     """Generate all visualizations."""
     signalplot.apply(font_family="serif")
     logger.info("TAILINGS DAM MONITORING - VISUALIZATION GENERATION")
-    logger.info()
+    logger.info("=" * 60)
     # Set serif font globally
     logger.info("Creating visualizations...")
     create_main_visualization()
     create_risk_assessment_visualization()
-    logger.info()
+    logger.info("=" * 60)
     logger.info("All visualizations created successfully!")
 
 

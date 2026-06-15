@@ -2,21 +2,22 @@
 """
 Tailings Dam Change Detection - Production Implementation
 
-import logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
 Clean, executable implementation of tailings dam monitoring using
 Sentinel-2 optical data and change detection analysis.
 """
 
+import logging
 import time
 from datetime import timedelta
 
 import numpy as np
 import pandas as pd
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+)
+logger = logging.getLogger(__name__)
 
 
 def fetch_sentinel2_data(latitude, longitude, start_date, end_date, cloud_threshold=20):
@@ -76,13 +77,15 @@ def detect_water_changes(imagery, baseline_start, baseline_end, analysis_start, 
     else:
         ndwi_trend_per_month = 0
 
-    risk_level = np.select(
-        [
-            water_extent_change_pct > 20 or ndwi_trend_per_month > 0.05,
-            water_extent_change_pct > 10 or ndwi_trend_per_month > 0.02,
-        ],
-        ["HIGH", "MEDIUM"],
-        default="LOW",
+    risk_level = str(
+        np.select(
+            [
+                water_extent_change_pct > 20 or ndwi_trend_per_month > 0.05,
+                water_extent_change_pct > 10 or ndwi_trend_per_month > 0.02,
+            ],
+            ["HIGH", "MEDIUM"],
+            default="LOW",
+        )
     )
     return {
         "baseline_water_freq": baseline_water_freq,
@@ -116,13 +119,15 @@ def analyze_vegetation_changes(imagery, dam_ndvi_modifier=-0.05):
     historical_dam_ndvi = historical_data["dam_ndvi"].mean()
     ndvi_decline = historical_dam_ndvi - recent_dam_ndvi
     ndvi_decline_pct = (ndvi_decline / historical_dam_ndvi) * 100
-    veg_risk = np.select(
-        [
-            ndvi_decline_pct > 25 or current_stress > 0.2,
-            ndvi_decline_pct > 15 or current_stress > 0.1,
-        ],
-        ["HIGH", "MEDIUM"],
-        default="LOW",
+    veg_risk = str(
+        np.select(
+            [
+                ndvi_decline_pct > 25 or current_stress > 0.2,
+                ndvi_decline_pct > 15 or current_stress > 0.1,
+            ],
+            ["HIGH", "MEDIUM"],
+            default="LOW",
+        )
     )
     return {
         "current_dam_ndvi": recent_dam_ndvi,
