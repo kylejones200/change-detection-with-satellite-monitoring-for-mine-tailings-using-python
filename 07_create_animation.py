@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 import logging
+from pathlib import Path
 
 import matplotlib.animation as animation
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.gridspec import GridSpec
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 np.random.seed(42)
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -31,10 +34,6 @@ ax1, ax2, ax3 = (
     fig.add_subplot(gs[1, 0]),
     fig.add_subplot(gs[1, 1]),
 )
-
-for ax in [ax1, ax2, ax3]:
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
 
 
 def update(frame):
@@ -65,8 +64,6 @@ def update(frame):
     ax1.set_title(f"Tailings Dam Monitoring - Day {end_idx}", fontsize=11, fontweight="normal")
     ax1.tick_params(axis="y", labelcolor="blue")
     ax1_twin.tick_params(axis="y", labelcolor="red")
-    ax1.spines["top"].set_visible(False)
-    ax1_twin.spines["top"].set_visible(False)
     if end_idx > 30:
         window = 30
         recent_pressure = pore_pressure[max(0, end_idx - window) : end_idx]
@@ -75,8 +72,6 @@ def update(frame):
         ax2.set_xlabel("Recent Days", fontsize=10)
         ax2.set_ylabel("Pore Pressure (kPa)", fontsize=10)
         ax2.set_title("Recent Trend", fontsize=11, fontweight="normal")
-        ax2.spines["top"].set_visible(False)
-        ax2.spines["right"].set_visible(False)
 
     current_pressure = pore_pressure[min(end_idx - 1, n_samples - 1)]
     current_displacement = displacement[min(end_idx - 1, n_samples - 1)]
