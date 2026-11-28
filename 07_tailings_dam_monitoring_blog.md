@@ -16,7 +16,7 @@ The difference between detecting deformation three months early versus discoveri
 
 ## Understanding Sentinel-2 for Change Detection
 
-Sentinel-2 provides the foundation for automated tailings monitoring through 10-meter resolution multispectral imagery. The `fetch_sentinel2_data()` function in the Complete Implementation section demonstrates how to access Sentinel-2 data using Sentinel Hub or Google Earth Engine API with cloud filtering.
+Sentinel-2 provides the foundation for automated tailings monitoring through 10-meter resolution multispectral imagery. The `simulate_sentinel2_like_reflectance()` function in the Complete Implementation section demonstrates how to access Sentinel-2 data using Sentinel Hub or Google Earth Engine API with cloud filtering.
 
 This approach establishes access to Sentinel-2's 10-meter resolution multispectral imagery. The 5-day revisit frequency (combining Sentinel-2A and 2B satellites) provides dense time series that capture gradual changes. Cloud filtering ensures analysis uses only clear observations.
 
@@ -64,14 +64,11 @@ This section contains all Python code for tailings dam change detection and moni
 import numpy as np
 import pandas as pd
 from datetime import datetime, timedelta
-import requests
 
-def fetch_sentinel2_data(latitude, longitude, start_date, end_date, cloud_threshold=20):
+def simulate_sentinel2_like_reflectance(latitude, longitude, start_date, end_date, cloud_threshold=20):
     """
-    Fetch Sentinel-2 imagery for tailings dam monitoring.
-    
-    Uses Sentinel Hub or Google Earth Engine API to retrieve
-    10m resolution multispectral data with cloud filtering.
+    Generate SYNTHETIC Sentinel-2-like reflectance (no imagery is downloaded).
+    Each band is a constant plus noise; real data would come from Sentinel Hub or Earth Engine (not implemented).
     
     Parameters:
     -----------
@@ -90,7 +87,7 @@ def fetch_sentinel2_data(latitude, longitude, start_date, end_date, cloud_thresh
     --------
     pd.DataFrame : Time series of surface reflectance values
     """
-    # This generates realistic synthetic Sentinel-2 data
+    # SYNTHETIC: green ~0.12, NIR ~0.35, so NDWI is about -0.49 on every date
     # In production, use Sentinel Hub API or Google Earth Engine
     
     dates = pd.date_range(start=start_date, end=end_date, freq='5D')  # Sentinel-2 revisit
@@ -532,7 +529,7 @@ def generate_monitoring_report(facility_name, assessment, water_analysis, veg_an
 
 # Example Usage: Fetch and analyze tailings facility data
 facility_lat, facility_lon = -25.5, -50.3
-imagery = fetch_sentinel2_data(facility_lat, facility_lon, '2022-01-01', '2024-01-01')
+imagery = simulate_sentinel2_like_reflectance(facility_lat, facility_lon, '2022-01-01', '2024-01-01')
 
 # Water analysis
 water_analysis = detect_water_changes(
