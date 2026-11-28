@@ -10,7 +10,6 @@ dependencies = [
     "matplotlib>=3.10.9",
     "numpy>=2.4.4",
     "pandas>=2.3.3",
-    "signalplot>=0.1",
 ]
 
 [tool.uv]

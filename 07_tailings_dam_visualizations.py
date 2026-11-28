@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 import logging
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
 """
 Generate visualizations for Tailings Dam Monitoring blog post.
-Uses minimalist styling with serif fonts, clean axes, and high-quality output.
+Figures use the shared article.mplstyle.
 """
 
 
@@ -112,9 +114,6 @@ def create_main_visualization(plot: bool = False):
             alpha=0.6,
             zorder=5,
         )
-        # Apply minimalist style
-        ax1.spines["top"].set_visible(False)
-        ax1.spines["right"].set_visible(False)
         ax1.spines["left"].set_position(("outward", 5))
         ax1.spines["bottom"].set_position(("outward", 5))
         ax1.set_title("Water Extent Monitoring (NDWI)", fontsize=12, fontweight="bold", loc="left")
@@ -154,10 +153,6 @@ def create_main_visualization(plot: bool = False):
                 color="gray",
                 label="Stress Period",
             )
-
-        # Apply minimalist style
-        ax2.spines["top"].set_visible(False)
-        ax2.spines["right"].set_visible(False)
         ax2.spines["left"].set_position(("outward", 5))
         ax2.spines["bottom"].set_position(("outward", 5))
         ax2.set_title(
@@ -202,9 +197,6 @@ def create_main_visualization(plot: bool = False):
             color="gray",
             label="Acceleration Period",
         )
-        # Apply minimalist style
-        ax3.spines["top"].set_visible(False)
-        ax3.spines["right"].set_visible(False)
         ax3.spines["left"].set_position(("outward", 5))
         ax3.spines["bottom"].set_position(("outward", 5))
         ax3.set_title("Surface Deformation (InSAR)", fontsize=12, fontweight="bold", loc="left")
@@ -212,7 +204,7 @@ def create_main_visualization(plot: bool = False):
         ax3.set_ylabel("Cumulative Displacement (mm)", fontsize=10)
         ax3.legend(loc="upper left", frameon=False, fontsize=9)
         # Save
-        signalplot.save("07_tailings_dam_main.png")
+        plt.savefig("07_tailings_dam_main.png")
     logger.info("✓ Created: 07_tailings_dam_main.png")
 
 
@@ -273,9 +265,6 @@ def create_risk_assessment_visualization(plot: bool = False):
         ax1.text(dates[5], 42, "ELEVATED", fontsize=8, color="gray")
         ax1.text(dates[5], 62, "HIGH", fontsize=8, color="gray")
         ax1.text(dates[5], 77, "CRITICAL", fontsize=8, color="black")
-        # Apply minimalist style
-        ax1.spines["top"].set_visible(False)
-        ax1.spines["right"].set_visible(False)
         ax1.spines["left"].set_position(("outward", 5))
         ax1.spines["bottom"].set_position(("outward", 5))
         ax1.set_title(
@@ -306,10 +295,6 @@ def create_risk_assessment_visualization(plot: bool = False):
         # Add value labels
         for i, (bar, count) in enumerate(zip(bars, risk_counts)):
             ax2.text(count + 1.5, i, f"{count}%", va="center", fontsize=10, fontweight="bold")
-
-        # Apply minimalist style
-        ax2.spines["top"].set_visible(False)
-        ax2.spines["right"].set_visible(False)
         ax2.spines["left"].set_visible(False)
         ax2.spines["bottom"].set_position(("outward", 5))
         ax2.set_title(
@@ -323,16 +308,14 @@ def create_risk_assessment_visualization(plot: bool = False):
         ax2.set_yticklabels(risk_categories, fontsize=10)
         ax2.set_xlim(0, 55)
         # Save
-        signalplot.save("07_tailings_dam_accuracy.png")
+        plt.savefig("07_tailings_dam_accuracy.png")
     logger.info("✓ Created: 07_tailings_dam_accuracy.png")
 
 
 def main():
     """Generate all visualizations."""
-    signalplot.apply(font_family="serif")
     logger.info("TAILINGS DAM MONITORING - VISUALIZATION GENERATION")
     logger.info()
-    # Set serif font globally
     logger.info("Creating visualizations...")
     create_main_visualization()
     create_risk_assessment_visualization()
