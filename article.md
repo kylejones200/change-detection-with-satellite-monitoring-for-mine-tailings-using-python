@@ -28,14 +28,11 @@ Let's examine how Sentinel-2 provides the foundation for automated tailings moni
 import numpy as np
 import pandas as pd
 from datetime import datetime, timedelta
-import requests
 
-def fetch_sentinel2_data(latitude, longitude, start_date, end_date, cloud_threshold=20):
+def simulate_sentinel2_like_reflectance(latitude, longitude, start_date, end_date, cloud_threshold=20):
     """
-    Fetch Sentinel-2 imagery for tailings dam monitoring.
-    
-    Uses Sentinel Hub or Google Earth Engine API to retrieve
-    10m resolution multispectral data with cloud filtering.
+    Generate SYNTHETIC Sentinel-2-like reflectance (no imagery is downloaded).
+    Each band is a constant plus noise; real data would come from Sentinel Hub or Earth Engine (not implemented).
     
     Parameters:
     -----------
@@ -54,7 +51,7 @@ def fetch_sentinel2_data(latitude, longitude, start_date, end_date, cloud_thresh
     --------
     pd.DataFrame : Time series of surface reflectance values
     """
-    # This generates realistic synthetic Sentinel-2 data
+    # SYNTHETIC: green ~0.12, NIR ~0.35, so NDWI is about -0.49 on every date
     # In production, use Sentinel Hub API or Google Earth Engine
     
     dates = pd.date_range(start=start_date, end=end_date, freq='5D')  # Sentinel-2 revisit
@@ -95,7 +92,7 @@ def fetch_sentinel2_data(latitude, longitude, start_date, end_date, cloud_thresh
     return pd.DataFrame(observations)
 # Example: Fetch data for a tailings facility
 facility_lat, facility_lon = -25.5, -50.3
-imagery = fetch_sentinel2_data(facility_lat, facility_lon, '2022-01-01', '2024-01-01')
+imagery = simulate_sentinel2_like_reflectance(facility_lat, facility_lon, '2022-01-01', '2024-01-01')
 print(f"Collected {len(imagery)} cloud-free observations")
 print(f"NDVI range: {imagery['ndvi'].min():.3f} to {imagery['ndvi'].max():.3f}")
 print(f"NDWI range: {imagery['ndwi'].min():.3f} to {imagery['ndwi'].max():.3f}")

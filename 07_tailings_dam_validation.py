@@ -14,8 +14,8 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 
-def fetch_sentinel2_data(latitude, longitude, start_date, end_date, cloud_threshold=20):
-    """Fetch Sentinel-2 imagery for tailings dam monitoring."""
+def simulate_sentinel2_like_reflectance(latitude, longitude, start_date, end_date, cloud_threshold=20):
+    """Generate SYNTHETIC Sentinel-2-like reflectance (no imagery is downloaded)."""
     dates = pd.date_range(start=start_date, end=end_date, freq="5D")
     observations = []
     for date in dates:
@@ -277,7 +277,7 @@ def main():
     np.random.seed(42)
     logger.info("\n1. Testing Sentinel-2 data fetch...")
     facility_lat, facility_lon = -25.5, -50.3
-    imagery = fetch_sentinel2_data(facility_lat, facility_lon, "2022-01-01", "2024-01-01")
+    imagery = simulate_sentinel2_like_reflectance(facility_lat, facility_lon, "2022-01-01", "2024-01-01")
     logger.info(f"   ✓ Collected {len(imagery)} cloud-free observations")
     logger.info(f"   ✓ NDVI range: {imagery['ndvi'].min():.3f} to {imagery['ndvi'].max():.3f}")
     logger.info("\n2. Testing water change detection...")

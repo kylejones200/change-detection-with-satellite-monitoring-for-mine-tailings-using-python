@@ -16,8 +16,8 @@ Uses minimalist styling with serif fonts, clean axes, and high-quality output.
 
 
 
-def fetch_sentinel2_data(latitude, longitude, start_date, end_date, cloud_threshold=20):
-    """Fetch Sentinel-2 imagery for tailings dam monitoring."""
+def simulate_sentinel2_like_reflectance(latitude, longitude, start_date, end_date, cloud_threshold=20):
+    """Generate SYNTHETIC Sentinel-2-like reflectance (no imagery is downloaded)."""
     dates = pd.date_range(start=start_date, end=end_date, freq="5D")
     observations = []
     for date in dates:
@@ -68,7 +68,7 @@ def create_main_visualization(plot: bool = False):
     """Create main tailings dam monitoring visualization."""
     np.random.seed(42)
     # Fetch data
-    imagery = fetch_sentinel2_data(-25.5, -50.3, "2022-01-01", "2024-01-01")
+    imagery = simulate_sentinel2_like_reflectance(-25.5, -50.3, "2022-01-01", "2024-01-01")
     # Create figure with three panels
     if plot:
         fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(10, 10))
